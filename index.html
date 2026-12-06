@@ -1,0 +1,383 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2775.2">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="fr"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;title&gt;DECI CS BOURGANEUF&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>* {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>box-sizing: border-box;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin: 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>body {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-color: #121212;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #ffffff;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>flex-direction: column;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>height: 100vh;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>overflow: hidden;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>user-select: none;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>-webkit-user-select: none;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* En-tête pompiers */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>header {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-color: #b71c1c;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-bottom: 3px solid #ffca28;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 8px 16px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>justify-content: space-between;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>box-shadow: 0 2px 8px rgba(0,0,0,0.5);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>z-index: 10;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.logo-box img {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>height: 54px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: auto;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: block;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: white;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 6px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 2px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.title-box {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>text-align: center;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>flex-grow: 1;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 0 10px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.title-box h1 {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size: 1.4rem;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-weight: 800;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>letter-spacing: 1px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>text-transform: uppercase;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>text-shadow: 1px 1px 2px rgba(0,0,0,0.6);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.title-box p {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size: 0.8rem;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #ffebee;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-top: 2px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* Barre de sélection */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.controls {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-color: #1e1e1e;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 10px 16px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>gap: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-bottom: 1px solid #333;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>z-index: 10;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>select {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>flex-grow: 1;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 12px 14px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size: 1.1rem;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-weight: bold;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-color: #2c2c2c;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #ffffff;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border: 2px solid #555;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>outline: none;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>cursor: pointer;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>select:focus {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-color: #ffca28;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>button.reset-btn {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 12px 16px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size: 1rem;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-weight: bold;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-color: #37474f;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: white;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border: none;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>cursor: pointer;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>white-space: nowrap;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>button.reset-btn:active {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-color: #546e7a;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* Zone d'affichage de la carte */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>#viewer {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>flex-grow: 1;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>position: relative;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>overflow: hidden;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-color: #0d0d0d;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>touch-action: none; /* Désactive le scroll natif pour gérer le zoom tactile */</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>justify-content: center;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>#map-container {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transform-origin: 0 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>position: absolute;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>top: 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>left: 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>will-change: transform;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>#map-image {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: block;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>max-width: none;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>pointer-events: none;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>#placeholder {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #888;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>text-align: center;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size: 1.2rem;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>#error-msg {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: none;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #ff5252;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: rgba(0,0,0,0.85);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border: 1px solid #ff5252;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>text-align: center;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>max-width: 80%;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>z-index: 5;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;header&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="logo-box"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;img src="Logo SDIS23.png" alt="Logo SDIS 23"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="title-box"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h1&gt;DECI CS BOURGANEUF&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p&gt;Défense Extérieure Contre l'Incendie&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- Espace équilibré à droite (ou prêt pour un 2ème logo si besoin) --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="logo-box" style="width: 42px;"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/header&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="controls"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;select id="commune-select"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;option value=""&gt;-- SÉLECTIONNER UNE COMMUNE --&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;option value="Bourganeuf_Agglo_Officielle_IGN_v2.png"&gt;AGGLO BOURGANEUF&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;option value="23012_Auriat_IGN.png"&gt;AURIAT&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;option value="23027_Bosmoreau-les-Mines_IGN.png"&gt;BOSMOREAU LES MINES&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;option value="23030_Bourganeuf_IGN.png"&gt;BOURGANEUF&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;option value="23056_Châtelus-le-Marcheix_IGN.png"&gt;CHATELUS LE MARCHEIX&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;option value="23078_Faux-Mazuras_IGN.png"&gt;FAUX MAZURAS&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;option value="23099_Janaillat_IGN.png"&gt;JANAILLAT&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;option value="23122_Mansat-la-Courrière_IGN.png"&gt;MANSAT LA COURRIERE&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;option value="23126_Masbaraud-Mérignat_IGN.png"&gt;MASBARAUT MERIGNAT&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;option value="23133_Montboucher_IGN.png"&gt;MONTBOUCHER&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;option value="23181_Saint-Amand-Jartoudeix_IGN.png"&gt;SAINT AMAND JARTOUDEIX&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;option value="23189_Saint-Dizier-Leyrenne_IGN.png"&gt;SAINT DIZIER LEYRENNE&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;option value="23205_Saint-Junien-la-Bregère_IGN.png"&gt;SAINT JUNIEN LA BREGERE&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;option value="23223_Saint-Moreil_IGN.png"&gt;SAINT MOREIL&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;option value="23227_Saint-Pardoux-Morterolles_IGN.png"&gt;SAINT PARDOUX MORTEROLLES&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;option value="23230_Saint-Pierre-Chérignat_IGN.png"&gt;SAINT PIERRE CHERIGNAT&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;option value="23237_Saint-Priest-Palus_IGN.png"&gt;SAINT PRIEST PALUS&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;option value="23173_Soubrebost_IGN.png"&gt;SOUBREBOST&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;option value="23253_Thauron_IGN.png"&gt;THAURON&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;option value="23260_Vidaillat_IGN.png"&gt;VIDAILLAT&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button class="reset-btn" id="reset-btn" title="Recentrer la carte"&gt;Recentrer&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="viewer"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="placeholder"&gt;Veuillez choisir une commune dans la liste ci-dessus&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="error-msg"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="map-container"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;img id="map-image" src="" alt=""&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const select = document.getElementById('commune-select');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const viewer = document.getElementById('viewer');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const container = document.getElementById('map-container');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const img = document.getElementById('map-image');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const placeholder = document.getElementById('placeholder');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const errorMsg = document.getElementById('error-msg');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const resetBtn = document.getElementById('reset-btn');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>let scale = 1;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let minScale = 0.1;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let maxScale = 8;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let posX = 0;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let posY = 0;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Variables tactiles et souris</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let isDragging = false;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let startX = 0;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let startY = 0;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let initialPinchDistance = null;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let initialScale = 1;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function updateTransform() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>container.style.transform = `translate(${posX}px, ${posY}px) scale(${scale})`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function fitImageToScreen() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (!img.naturalWidth || !img.naturalHeight) return;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const vWidth = viewer.clientWidth;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const vHeight = viewer.clientHeight;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const scaleX = vWidth / img.naturalWidth;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const scaleY = vHeight / img.naturalHeight;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>scale = Math.min(scaleX, scaleY);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>minScale = scale * 0.5;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>posX = (vWidth - img.naturalWidth * scale) / 2;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>posY = (vHeight - img.naturalHeight * scale) / 2;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>updateTransform();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Changement de commune</p>
+<p class="p1"><span class="Apple-converted-space">        </span>select.addEventListener('change', function() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const filename = this.value;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>errorMsg.style.display = 'none';</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (!filename) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>img.src = '';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>img.style.display = 'none';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>placeholder.style.display = 'block';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>placeholder.style.display = 'none';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>img.style.display = 'block';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>img.src = 'cartes/' + encodeURIComponent(filename);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>img.onload = function() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>fitImageToScreen();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>img.onerror = function() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>img.style.display = 'none';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>errorMsg.innerHTML = `&lt;strong&gt;Image introuvable :&lt;/strong&gt;&lt;br&gt;cartes/${select.value}&lt;br&gt;&lt;br&gt;&lt;small&gt;Vérifiez que l'image est bien dans le sous-dossier "cartes" et porte ce nom exact.&lt;/small&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>errorMsg.style.display = 'block';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>resetBtn.addEventListener('click', fitImageToScreen);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>window.addEventListener('resize', fitImageToScreen);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- GESTION DU ZOOM MOLETTE (PC) ---</p>
+<p class="p1"><span class="Apple-converted-space">        </span>viewer.addEventListener('wheel', function(e) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (!img.src) return;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>e.preventDefault();</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const rect = viewer.getBoundingClientRect();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const mouseX = e.clientX - rect.left;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const mouseY = e.clientY - rect.top;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const zoomFactor = e.deltaY &lt; 0 ? 1.15 : 0.85;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const newScale = Math.min(Math.max(scale * zoomFactor, minScale), maxScale);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>posX = mouseX - (mouseX - posX) * (newScale / scale);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>posY = mouseY - (mouseY - posY) * (newScale / scale);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>scale = newScale;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>updateTransform();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}, { passive: false });</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- GESTION DU DÉPLACEMENT SOURIS (PC) ---</p>
+<p class="p1"><span class="Apple-converted-space">        </span>viewer.addEventListener('mousedown', function(e) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (!img.src) return;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>isDragging = true;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>startX = e.clientX - posX;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>startY = e.clientY - posY;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>window.addEventListener('mousemove', function(e) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (!isDragging) return;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>posX = e.clientX - startX;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>posY = e.clientY - startY;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>updateTransform();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>window.addEventListener('mouseup', () =&gt; isDragging = false);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- GESTION TACTILE (TABLETTE : 1 DOIGT DÉPLACER, 2 DOIGTS ZOOMER) ---</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function getDistance(touches) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const dx = touches[0].clientX - touches[1].clientX;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const dy = touches[0].clientY - touches[1].clientY;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>return Math.hypot(dx, dy);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function getMidpoint(touches) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const rect = viewer.getBoundingClientRect();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>return {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>x: ((touches[0].clientX + touches[1].clientX) / 2) - rect.left,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>y: ((touches[0].clientY + touches[1].clientY) / 2) - rect.top</p>
+<p class="p1"><span class="Apple-converted-space">            </span>};</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>viewer.addEventListener('touchstart', function(e) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (!img.src) return;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (e.touches.length === 1) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>isDragging = true;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>startX = e.touches[0].clientX - posX;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>startY = e.touches[0].clientY - posY;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else if (e.touches.length === 2) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>isDragging = false;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>initialPinchDistance = getDistance(e.touches);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>initialScale = scale;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}, { passive: false });</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>viewer.addEventListener('touchmove', function(e) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (!img.src) return;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>e.preventDefault();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (e.touches.length === 1 &amp;&amp; isDragging) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>posX = e.touches[0].clientX - startX;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>posY = e.touches[0].clientY - startY;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>updateTransform();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else if (e.touches.length === 2 &amp;&amp; initialPinchDistance) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const currentDistance = getDistance(e.touches);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const midpoint = getMidpoint(e.touches);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const newScale = Math.min(Math.max(initialScale * (currentDistance / initialPinchDistance), minScale), maxScale);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>posX = midpoint.x - (midpoint.x - posX) * (newScale / scale);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>posY = midpoint.y - (midpoint.y - posY) * (newScale / scale);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>scale = newScale;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>updateTransform();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}, { passive: false });</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>viewer.addEventListener('touchend', function(e) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (e.touches.length &lt; 2) initialPinchDistance = null;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (e.touches.length === 0) isDragging = false;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
