@@ -209,6 +209,18 @@
             max-width: 85%;
             z-index: 5;
         }
+.credits-corner {
+            position: absolute;
+            bottom: 8px;
+            right: 10px;
+            font-size: 0.7rem;
+            color: rgba(255, 255, 255, 0.55);
+            background-color: rgba(0, 0, 0, 0.45);
+            padding: 3px 8px;
+            border-radius: 6px;
+            pointer-events: none;
+            z-index: 6;
+        }
     </style>
 </head>
 <body>
@@ -256,7 +268,7 @@
             <button class="action-btn" id="reset-btn" title="Recentrer la carte">Recentrer</button>
         </div>
     </div>
-
+<div class="credits-corner" id="credits-info">Créé par Ludo • MAJ 07/12/2026</div>   
     <div id="viewer">
         <div id="placeholder">Choisissez une commune dans la liste<br><small>Double-appui ou pincement pour zoomer</small></div>
         <div id="error-msg"></div>
