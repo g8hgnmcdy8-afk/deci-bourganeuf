@@ -7,7 +7,7 @@
     <link rel="manifest" href="manifest.json">
     <link rel="apple-touch-icon" href="Logo SDIS23.png">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">    
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <style>
         * {
             box-sizing: border-box;
@@ -22,6 +22,7 @@
             display: flex;
             flex-direction: column;
             height: 100vh;
+            height: 100dvh;
             overflow: hidden;
             user-select: none;
             -webkit-user-select: none;
@@ -31,16 +32,21 @@
         header {
             background-color: #b71c1c;
             border-bottom: 3px solid #ffca28;
-            padding: 8px 16px;
+            padding: 6px 12px;
             display: flex;
             align-items: center;
             justify-content: space-between;
             box-shadow: 0 2px 8px rgba(0,0,0,0.5);
             z-index: 10;
+            transition: all 0.2s ease;
+        }
+
+        body.compact-mode header {
+            display: none;
         }
 
         .logo-box img {
-            height: 54px;
+            height: 46px;
             width: auto;
             display: block;
             background: white;
@@ -51,38 +57,74 @@
         .title-box {
             text-align: center;
             flex-grow: 1;
-            padding: 0 10px;
+            padding: 0 8px;
         }
 
         .title-box h1 {
-            font-size: 1.4rem;
+            font-size: 1.25rem;
             font-weight: 800;
-            letter-spacing: 1px;
+            letter-spacing: 0.8px;
             text-transform: uppercase;
             text-shadow: 1px 1px 2px rgba(0,0,0,0.6);
         }
 
         .title-box p {
-            font-size: 0.8rem;
+            font-size: 0.75rem;
             color: #ffebee;
-            margin-top: 2px;
+            margin-top: 1px;
         }
 
-        /* Barre de sélection */
+        .offline-badge {
+            font-size: 0.7rem;
+            background-color: rgba(0, 0, 0, 0.35);
+            padding: 3px 7px;
+            border-radius: 12px;
+            color: #c8e6c9;
+            white-space: nowrap;
+        }
+
+        /* Barre de sélection et recherche */
         .controls {
             background-color: #1e1e1e;
-            padding: 10px 16px;
+            padding: 8px 12px;
             display: flex;
-            gap: 10px;
-            align-items: center;
+            flex-direction: column;
+            gap: 8px;
             border-bottom: 1px solid #333;
             z-index: 10;
         }
 
+        .search-row {
+            display: flex;
+            gap: 8px;
+        }
+
+        input[type="search"] {
+            flex-grow: 1;
+            padding: 9px 12px;
+            font-size: 1rem;
+            background-color: #262626;
+            color: #ffffff;
+            border: 1px solid #444;
+            border-radius: 8px;
+            outline: none;
+        }
+
+        input[type="search"]:focus {
+            border-color: #ffca28;
+        }
+
+        .select-row {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
         select {
             flex-grow: 1;
-            padding: 12px 14px;
-            font-size: 1.1rem;
+            min-width: 0;
+            padding: 10px 12px;
+            font-size: 1.05rem;
             font-weight: bold;
             background-color: #2c2c2c;
             color: #ffffff;
@@ -96,9 +138,9 @@
             border-color: #ffca28;
         }
 
-        button.reset-btn {
-            padding: 12px 16px;
-            font-size: 1rem;
+        button.action-btn {
+            padding: 10px 12px;
+            font-size: 0.95rem;
             font-weight: bold;
             background-color: #37474f;
             color: white;
@@ -108,8 +150,13 @@
             white-space: nowrap;
         }
 
-        button.reset-btn:active {
+        button.action-btn:active {
             background-color: #546e7a;
+        }
+
+        button.toggle-header-btn {
+            background-color: #263238;
+            border: 1px solid #455a64;
         }
 
         /* Zone d'affichage de la carte */
@@ -118,7 +165,7 @@
             position: relative;
             overflow: hidden;
             background-color: #0d0d0d;
-            touch-action: none; /* Désactive le scroll natif pour gérer le zoom tactile */
+            touch-action: none;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -130,6 +177,11 @@
             top: 0;
             left: 0;
             will-change: transform;
+            transition: transform 0.15s ease-out;
+        }
+
+        #map-container.no-transition {
+            transition: none;
         }
 
         #map-image {
@@ -139,28 +191,29 @@
         }
 
         #placeholder {
-            color: #888;
+            color: #9e9e9e;
             text-align: center;
             padding: 20px;
-            font-size: 1.2rem;
+            font-size: 1.1rem;
+            line-height: 1.5;
         }
 
         #error-msg {
             display: none;
             color: #ff5252;
-            background: rgba(0,0,0,0.85);
+            background: rgba(0,0,0,0.9);
             padding: 20px;
             border-radius: 8px;
             border: 1px solid #ff5252;
             text-align: center;
-            max-width: 80%;
+            max-width: 85%;
             z-index: 5;
         }
     </style>
 </head>
 <body>
 
-    <header>
+    <header id="main-header">
         <div class="logo-box">
             <img src="Logo SDIS23.png" alt="Logo SDIS 23">
         </div>
@@ -168,39 +221,44 @@
             <h1>DECI CS BOURGANEUF</h1>
             <p>Défense Extérieure Contre l'Incendie</p>
         </div>
-        <!-- Espace équilibré à droite (ou prêt pour un 2ème logo si besoin) -->
-        <div class="logo-box" style="width: 42px;"></div>
+        <div class="offline-badge" id="cache-status" title="Statut hors-ligne">Prêt</div>
     </header>
 
     <div class="controls">
-        <select id="commune-select">
-            <option value="">-- SÉLECTIONNER UNE COMMUNE --</option>
-            <option value="Bourganeuf_Agglo_Officielle_IGN_v2.png">AGGLO BOURGANEUF</option>
-            <option value="23012_Auriat_IGN.png">AURIAT</option>
-            <option value="23027_Bosmoreau-les-Mines_IGN.png">BOSMOREAU LES MINES</option>
-            <option value="23030_Bourganeuf_IGN.png">BOURGANEUF</option>
-            <option value="23056_Châtelus-le-Marcheix_IGN.png">CHATELUS LE MARCHEIX</option>
-            <option value="23078_Faux-Mazuras_IGN.png">FAUX MAZURAS</option>
-            <option value="23099_Janaillat_IGN.png">JANAILLAT</option>
-            <option value="23122_Mansat-la-Courrière_IGN.png">MANSAT LA COURRIERE</option>
-            <option value="23126_Masbaraud-Mérignat_IGN.png">MASBARAUT MERIGNAT</option>
-            <option value="23133_Montboucher_IGN.png">MONTBOUCHER</option>
-            <option value="23181_Saint-Amand-Jartoudeix_IGN.png">SAINT AMAND JARTOUDEIX</option>
-            <option value="23189_Saint-Dizier-Leyrenne_IGN.png">SAINT DIZIER LEYRENNE</option>
-            <option value="23205_Saint-Junien-la-Bregère_IGN.png">SAINT JUNIEN LA BREGERE</option>
-            <option value="23223_Saint-Moreil_IGN.png">SAINT MOREIL</option>
-            <option value="23227_Saint-Pardoux-Morterolles_IGN.png">SAINT PARDOUX MORTEROLLES</option>
-            <option value="23230_Saint-Pierre-Chérignat_IGN.png">SAINT PIERRE CHERIGNAT</option>
-            <option value="23237_Saint-Priest-Palus_IGN.png">SAINT PRIEST PALUS</option>
-            <option value="23173_Soubrebost_IGN.png">SOUBREBOST</option>
-            <option value="23253_Thauron_IGN.png">THAURON</option>
-            <option value="23260_Vidaillat_IGN.png">VIDAILLAT</option>
-        </select>
-        <button class="reset-btn" id="reset-btn" title="Recentrer la carte">Recentrer</button>
+        <div class="search-row">
+            <input type="search" id="search-input" placeholder="Rechercher une commune (ex: Saint, Faux...)" autocomplete="off">
+            <button class="action-btn toggle-header-btn" id="toggle-header-btn" title="Agrandir la zone carte">Plein écran</button>
+        </div>
+        <div class="select-row">
+            <select id="commune-select">
+                <option value="">-- SÉLECTIONNER UNE COMMUNE --</option>
+                <option value="Bourganeuf_Agglo_Officielle_IGN_v2.png">AGGLO BOURGANEUF</option>
+                <option value="23012_Auriat_IGN.png">AURIAT</option>
+                <option value="23027_Bosmoreau-les-Mines_IGN.png">BOSMOREAU LES MINES</option>
+                <option value="23030_Bourganeuf_IGN.png">BOURGANEUF</option>
+                <option value="23056_Châtelus-le-Marcheix_IGN.png">CHATELUS LE MARCHEIX</option>
+                <option value="23078_Faux-Mazuras_IGN.png">FAUX MAZURAS</option>
+                <option value="23099_Janaillat_IGN.png">JANAILLAT</option>
+                <option value="23122_Mansat-la-Courrière_IGN.png">MANSAT LA COURRIERE</option>
+                <option value="23126_Masbaraud-Mérignat_IGN.png">MASBARAUT MERIGNAT</option>
+                <option value="23133_Montboucher_IGN.png">MONTBOUCHER</option>
+                <option value="23181_Saint-Amand-Jartoudeix_IGN.png">SAINT AMAND JARTOUDEIX</option>
+                <option value="23189_Saint-Dizier-Leyrenne_IGN.png">SAINT DIZIER LEYRENNE</option>
+                <option value="23205_Saint-Junien-la-Bregère_IGN.png">SAINT JUNIEN LA BREGERE</option>
+                <option value="23223_Saint-Moreil_IGN.png">SAINT MOREIL</option>
+                <option value="23227_Saint-Pardoux-Morterolles_IGN.png">SAINT PARDOUX MORTEROLLES</option>
+                <option value="23230_Saint-Pierre-Chérignat_IGN.png">SAINT PIERRE CHERIGNAT</option>
+                <option value="23237_Saint-Priest-Palus_IGN.png">SAINT PRIEST PALUS</option>
+                <option value="23173_Soubrebost_IGN.png">SOUBREBOST</option>
+                <option value="23253_Thauron_IGN.png">THAURON</option>
+                <option value="23260_Vidaillat_IGN.png">VIDAILLAT</option>
+            </select>
+            <button class="action-btn" id="reset-btn" title="Recentrer la carte">Recentrer</button>
+        </div>
     </div>
 
     <div id="viewer">
-        <div id="placeholder">Veuillez choisir une commune dans la liste ci-dessus</div>
+        <div id="placeholder">Choisissez une commune dans la liste<br><small>Double-appui ou pincement pour zoomer</small></div>
         <div id="error-msg"></div>
         <div id="map-container">
             <img id="map-image" src="" alt="">
@@ -209,27 +267,42 @@
 
     <script>
         const select = document.getElementById('commune-select');
+        const searchInput = document.getElementById('search-input');
+        const toggleHeaderBtn = document.getElementById('toggle-header-btn');
         const viewer = document.getElementById('viewer');
         const container = document.getElementById('map-container');
         const img = document.getElementById('map-image');
         const placeholder = document.getElementById('placeholder');
         const errorMsg = document.getElementById('error-msg');
         const resetBtn = document.getElementById('reset-btn');
+        const cacheStatus = document.getElementById('cache-status');
+
+        // Sauvegarde de toutes les options initiales pour le filtre
+        const allOptions = Array.from(select.options).map(opt => ({
+            value: opt.value,
+            text: opt.text
+        }));
 
         let scale = 1;
+        let baseScale = 1;
         let minScale = 0.1;
         let maxScale = 8;
         let posX = 0;
         let posY = 0;
 
-        // Variables tactiles et souris
         let isDragging = false;
         let startX = 0;
         let startY = 0;
         let initialPinchDistance = null;
         let initialScale = 1;
+        let lastTapTime = 0;
 
-        function updateTransform() {
+        function updateTransform(smooth = false) {
+            if (smooth) {
+                container.classList.remove('no-transition');
+            } else {
+                container.classList.add('no-transition');
+            }
             container.style.transform = `translate(${posX}px, ${posY}px) scale(${scale})`;
         }
 
@@ -239,29 +312,83 @@
             const vHeight = viewer.clientHeight;
             const scaleX = vWidth / img.naturalWidth;
             const scaleY = vHeight / img.naturalHeight;
-            
-            scale = Math.min(scaleX, scaleY);
-            minScale = scale * 0.5;
+
+            baseScale = Math.min(scaleX, scaleY);
+            scale = baseScale;
+            minScale = baseScale * 0.5;
             posX = (vWidth - img.naturalWidth * scale) / 2;
             posY = (vHeight - img.naturalHeight * scale) / 2;
-            updateTransform();
+            updateTransform(true);
         }
 
-        // Changement de commune
-        select.addEventListener('change', function() {
-            const filename = this.value;
+        function loadCommune(filename) {
             errorMsg.style.display = 'none';
-            
+
             if (!filename) {
                 img.src = '';
                 img.style.display = 'none';
                 placeholder.style.display = 'block';
+                localStorage.removeItem('deci_last_commune');
                 return;
             }
 
+            localStorage.setItem('deci_last_commune', filename);
             placeholder.style.display = 'none';
             img.style.display = 'block';
             img.src = 'cartes/' + encodeURIComponent(filename);
+        }
+
+        // Changement dans la liste
+        select.addEventListener('change', function() {
+            loadCommune(this.value);
+        });
+
+        // Filtre rapide par texte (sans accents)
+        function normalizeText(str) {
+            return str.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+        }
+
+        searchInput.addEventListener('input', function() {
+            const query = normalizeText(this.value.trim());
+            const currentVal = select.value;
+            select.innerHTML = '';
+
+            const filtered = allOptions.filter((opt, index) => {
+                if (index === 0 && !query) return true;
+                if (index === 0 && query) return false;
+                return normalizeText(opt.text).includes(query);
+            });
+
+            if (filtered.length === 0) {
+                const emptyOpt = document.createElement('option');
+                emptyOpt.value = '';
+                emptyOpt.text = 'Aucune commune trouvée';
+                select.appendChild(emptyOpt);
+                return;
+            }
+
+            filtered.forEach(optData => {
+                const option = document.createElement('option');
+                option.value = optData.value;
+                option.text = optData.text;
+                select.appendChild(option);
+            });
+
+            // Si une seule commune correspond à la recherche, on l'affiche directement
+            if (query && filtered.length === 1) {
+                select.value = filtered[0].value;
+                loadCommune(filtered[0].value);
+            } else if (filtered.some(o => o.value === currentVal)) {
+                select.value = currentVal;
+            }
+        });
+
+        // Bouton plein écran (masque/affiche l'en-tête)
+        toggleHeaderBtn.addEventListener('click', function() {
+            document.body.classList.toggle('compact-mode');
+            const isCompact = document.body.classList.contains('compact-mode');
+            toggleHeaderBtn.textContent = isCompact ? 'En-tête' : 'Plein écran';
+            setTimeout(fitImageToScreen, 50);
         });
 
         img.onload = function() {
@@ -270,18 +397,18 @@
 
         img.onerror = function() {
             img.style.display = 'none';
-            errorMsg.innerHTML = `<strong>Image introuvable :</strong><br>cartes/${select.value}<br><br><small>Vérifiez que l'image est bien dans le sous-dossier "cartes" et porte ce nom exact.</small>`;
+            errorMsg.innerHTML = `<strong>Image introuvable :</strong><br>cartes/${select.value}<br><br><small>Vérifiez le nom exact du fichier dans le dossier "cartes".</small>`;
             errorMsg.style.display = 'block';
         };
 
         resetBtn.addEventListener('click', fitImageToScreen);
         window.addEventListener('resize', fitImageToScreen);
 
-        // --- GESTION DU ZOOM MOLETTE (PC) ---
+        // --- ZOOM MOLETTE (PC) ---
         viewer.addEventListener('wheel', function(e) {
             if (!img.src) return;
             e.preventDefault();
-            
+
             const rect = viewer.getBoundingClientRect();
             const mouseX = e.clientX - rect.left;
             const mouseY = e.clientY - rect.top;
@@ -292,11 +419,11 @@
             posX = mouseX - (mouseX - posX) * (newScale / scale);
             posY = mouseY - (mouseY - posY) * (newScale / scale);
             scale = newScale;
-            
-            updateTransform();
+
+            updateTransform(false);
         }, { passive: false });
 
-        // --- GESTION DU DÉPLACEMENT SOURIS (PC) ---
+        // --- DÉPLACEMENT SOURIS (PC) ---
         viewer.addEventListener('mousedown', function(e) {
             if (!img.src) return;
             isDragging = true;
@@ -308,12 +435,12 @@
             if (!isDragging) return;
             posX = e.clientX - startX;
             posY = e.clientY - startY;
-            updateTransform();
+            updateTransform(false);
         });
 
         window.addEventListener('mouseup', () => isDragging = false);
 
-        // --- GESTION TACTILE (TABLETTE : 1 DOIGT DÉPLACER, 2 DOIGTS ZOOMER) ---
+        // --- GESTION TACTILE (1 DOIGT, PINCEMENT 2 DOIGTS, DOUBLE-TAP) ---
         function getDistance(touches) {
             const dx = touches[0].clientX - touches[1].clientX;
             const dy = touches[0].clientY - touches[1].clientY;
@@ -330,7 +457,32 @@
 
         viewer.addEventListener('touchstart', function(e) {
             if (!img.src) return;
+
             if (e.touches.length === 1) {
+                const now = Date.now();
+                const timeDiff = now - lastTapTime;
+
+                // Double-tap pour zoomer / dézoomer rapidement
+                if (timeDiff > 0 && timeDiff < 300) {
+                    e.preventDefault();
+                    const rect = viewer.getBoundingClientRect();
+                    const tapX = e.touches[0].clientX - rect.left;
+                    const tapY = e.touches[0].clientY - rect.top;
+
+                    if (scale > baseScale * 1.4) {
+                        fitImageToScreen();
+                    } else {
+                        const newScale = Math.min(baseScale * 2.8, maxScale);
+                        posX = tapX - (tapX - posX) * (newScale / scale);
+                        posY = tapY - (tapY - posY) * (newScale / scale);
+                        scale = newScale;
+                        updateTransform(true);
+                    }
+                    lastTapTime = 0;
+                    return;
+                }
+                lastTapTime = now;
+
                 isDragging = true;
                 startX = e.touches[0].clientX - posX;
                 startY = e.touches[0].clientY - posY;
@@ -348,7 +500,7 @@
             if (e.touches.length === 1 && isDragging) {
                 posX = e.touches[0].clientX - startX;
                 posY = e.touches[0].clientY - startY;
-                updateTransform();
+                updateTransform(false);
             } else if (e.touches.length === 2 && initialPinchDistance) {
                 const currentDistance = getDistance(e.touches);
                 const midpoint = getMidpoint(e.touches);
@@ -358,7 +510,7 @@
                 posY = midpoint.y - (midpoint.y - posY) * (newScale / scale);
                 scale = newScale;
 
-                updateTransform();
+                updateTransform(false);
             }
         }, { passive: false });
 
@@ -366,6 +518,28 @@
             if (e.touches.length < 2) initialPinchDistance = null;
             if (e.touches.length === 0) isDragging = false;
         });
+
+        // --- RESTAURATION DE LA DERNIÈRE COMMUNE CONSULTÉE ---
+        window.addEventListener('DOMContentLoaded', function() {
+            const savedCommune = localStorage.getItem('deci_last_commune');
+            if (savedCommune && allOptions.some(o => o.value === savedCommune)) {
+                select.value = savedCommune;
+                loadCommune(savedCommune);
+            }
+        });
+
+        // --- ACTIVATION DU MODE HORS-LIGNE (SERVICE WORKER) ---
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function() {
+                navigator.serviceWorker.register('./sw.js')
+                    .then(() => {
+                        cacheStatus.textContent = 'Hors-ligne OK';
+                    })
+                    .catch(() => {
+                        cacheStatus.textContent = 'En ligne';
+                    });
+            });
+        }
     </script>
 </body>
 </html>
