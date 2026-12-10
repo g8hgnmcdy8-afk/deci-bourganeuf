@@ -267,13 +267,56 @@
         };
 
         img.onerror = function() {
-            const currentName = select.value;
-            if (!triedFallbackPng && currentName.toLowerCase().endsWith('.jpg')) {
-                triedFallbackPng = true;
-                const pngName = currentName.slice(0, -4) + '.png';
-                img.src = 'cartes/' + encodeURIComponent(pngName);
-                return;
-            }
+            let fallbackIndex = 0;
+
+function getCandidateFilenames(baseName) {
+  const dotIdx = baseName.lastIndexOf('.');
+  const stem = dotIdx >= 0 ? baseName.slice(0, dotIdx) : baseName;
+  const ext = dotIdx >= 0 ? baseName.slice(dotIdx) : '.jpg';
+  const altExt = ext.toLowerCase() === '.jpg' ? '.png' : '.jpg';
+  const noAccentStem = stem.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
+  const candidates = [
+    stem + ext,
+    noAccentStem + ext,
+    stem + altExt,
+    noAccentStem + altExt,
+  ];
+  return [...new Set(candidates)];
+}
+
+select.addEventListener('change', function() {
+  const filename = this.value;
+  errorMsg.style.display = 'none';
+  fallbackIndex = 0;
+
+  if (!filename) {
+    img.src = '';
+    img.style.display = 'none';
+    placeholder.style.display = 'block';
+    return;
+  }
+
+  placeholder.style.display = 'none';
+  img.style.display = 'block';
+  const list = getCandidateFilenames(filename);
+  img.src = 'cartes/' + encodeURIComponent(list[0]);
+});
+
+img.onerror = function() {
+  const currentName = select.value;
+  const list = getCandidateFilenames(currentName);
+  fallbackIndex += 1;
+
+  if (fallbackIndex < list.length) {
+    img.src = 'cartes/' + encodeURIComponent(list[fallbackIndex]);
+    return;
+  }
+
+  img.style.display = 'none';
+  errorMsg.innerHTML = `<strong>Image introuvable :</strong><br>cartes/${currentName}<br><br><small>Vérifiez que l'image est bien dans le sous-dossier "cartes" et porte ce nom exact.</small>`;
+  errorMsg.style.display = 'block';
+};            }
 
             img.style.display = 'none';
             errorMsg.innerHTML = `<strong>Image introuvable :</strong><br>cartes/${currentName}<br><br><small>Vérifiez que l'image est bien dans le sous-dossier "cartes" et porte ce nom exact.</small>`;
