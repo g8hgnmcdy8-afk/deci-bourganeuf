@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>DECI CS BOURGANEUF</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+        body { background-color: #121212; color: #ffffff; display: flex; flex-direction: column; height: 100vh; overflow: hidden; user-select: none; -webkit-user-select: none; }
+        header { background-color: #b71c1c; border-bottom: 3px solid #ffca28; padding: 8px 16px; display: flex; align-items: center; justify-content: space-between; z-index: 10; }
+        .logo-box img { height: 54px; width: auto; display: block; background: white; border-radius: 6px; padding: 2px; }
+        .title-box { text-align: center; flex-grow: 1; padding: 0 10px; }
+        .title-box h1 { font-size: 1.4rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; }
+        .title-box p { font-size: 0.8rem; color: #ffebee; margin-top: 2px; }
+        .controls { background-color: #1e1e1e; padding: 10px 16px; display: flex; gap: 10px; align-items: center; border-bottom: 1px solid #333; z-index: 10; }
+        select { flex-grow: 1; padding: 12px 14px; font-size: 1.1rem; font-weight: bold; background-color: #2c2c2c; color: #ffffff; border: 2px solid #555; border-radius: 8px; outline: none; }
+        button.reset-btn { padding: 12px 16px; font-size: 1rem; font-weight: bold; background-color: #37474f; color: white; border: none; border-radius: 8px; cursor: pointer; }
+        #viewer { flex-grow: 1; position: relative; overflow: hidden; background-color: #0d0d0d; touch-action: none; display: flex; align-items: center; justify-content: center; }
+        #map-container { transform-origin: 0 0; position: absolute; top: 0; left: 0; will-change: transform; }
+        #map-image { display: none; max-width: none; pointer-events: none; }
+        #placeholder { color: #888; text-align: center; padding: 20px; font-size: 1.2rem; }
+        #error-msg { display: none; color: #ff5252; background: rgba(0,0,0,0.85); padding: 20px; border-radius: 8px; border: 1px solid #ff5252; text-align: center; max-width: 80%; z-index: 5; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo-box"><img src="Logo SDIS23.png" alt="Logo SDIS 23"></div>
+        <div class="title-box">
+            <h1>DECI CS BOURGANEUF</h1>
+            <p>Défense Extérieure Contre l'Incendie</p>
+        </div>
+        <div class="logo-box" style="width: 42px;"></div>
+    </header>
+
+    <div class="controls">
+        <select id="commune-select">
+            <option value="">-- SÉLECTIONNER UNE COMMUNE --</option>
+            <option value="Bourganeuf_Agglo_Officielle_IGN.jpg">AGGLO BOURGANEUF</option>
+            <option value="23012_Auriat_IGN.jpg">AURIAT</option>
+            <option value="23027_Bosmoreau-les-Mines_IGN.jpg">BOSMOREAU LES MINES</option>
+            <option value="23030_Bourganeuf_IGN.jpg">BOURGANEUF</option>
+            <option value="23056_Châtelus-le-Marcheix_IGN.jpg">CHATELUS LE MARCHEIX</option>
+            <option value="23078_Faux-Mazuras_IGN.jpg">FAUX MAZURAS</option>
+            <option value="23099_Janaillat_IGN.jpg">JANAILLAT</option>
+            <option value="23122_Mansat-la-Courriere_IGN.jpg">MANSAT LA COURRIERE</option>
+            <option value="23126_Masbaraud-Merignat_IGN.jpg">MASBARAUT MERIGNAT</option>
+            <option value="23133_Montboucher_IGN.jpg">MONTBOUCHER</option>
+            <option value="23181_Saint-Amand-Jartoudeix_IGN.jpg">SAINT AMAND JARTOUDEIX</option>
+            <option value="23189_Saint-Dizier-Leyrenne_IGN.jpg">SAINT DIZIER LEYRENNE</option>
+            <option value="23205_Saint-Junien-la-Bregere_IGN.jpg">SAINT JUNIEN LA BREGERE</option>
+            <option value="23223_Saint-Moreil_IGN.jpg">SAINT MOREIL</option>
+            <option value="23227_Saint-Pardoux-Morterolles_IGN.jpg">SAINT PARDOUX MORTEROLLES</option>
+            <option value="23232_Saint_Pierre_Bellevue.jpg">SAINT PIERRE BELLEVUE</option>
+            <option value="23230_Saint-Pierre-Cherignat_IGN.jpg">SAINT PIERRE CHERIGNAT</option>
+            <option value="23237_Saint-Priest-Palus_IGN.jpg">SAINT PRIEST PALUS</option>
+            <option value="23173_Soubrebost_IGN.jpg">SOUBREBOST</option>
+            <option value="23253_Thauron_IGN.jpg">THAURON</option>
+            <option value="23260_Vidaillat_IGN.jpg">VIDAILLAT</option>
+        </select>
+        <button class="reset-btn" id="reset-btn">Recentrer</button>
+    </div>
+
+    <div id="viewer">
+        <div id="placeholder">Veuillez choisir une commune dans la liste ci-dessus</div>
+        <div id="error-msg"></div>
+        <div id="map-container"><img id="map-image" src="" alt=""></div>
+    </div>
+
+    <script>
+        const select = document.getElementById('commune-select');
+        const viewer = document.getElementById('viewer');
+        const container = document.getElementById('map-container');
+        const img = document.getElementById('map-image');
+        const placeholder = document.getElementById('placeholder');
+        const errorMsg = document.getElementById('error-msg');
+        const resetBtn = document.getElementById('reset-btn');
+
+        let scale = 1, minScale = 0.1, maxScale = 8, posX = 0, posY = 0;
+        let isDragging = false, startX = 0, startY = 0, initialPinchDistance = null, initialScale = 1;
+
+        function updateTransform() {
+            container.style.transform = `translate(${posX}px, ${posY}px) scale(${scale})`;
+        }
+
+        function fitImageToScreen() {
+            if (!img.naturalWidth || !img.naturalHeight) return;
+            const scaleX = viewer.clientWidth / img.naturalWidth;
+            const scaleY = viewer.clientHeight / img.naturalHeight;
+            scale = Math.min(scaleX, scaleY);
+            minScale = scale * 0.5;
+            posX = (viewer.clientWidth - img.naturalWidth * scale) / 2;
+            posY = (viewer.clientHeight - img.naturalHeight * scale) / 2;
+            updateTransform();
+        }
+
+        select.addEventListener('change', function() {
+            const filename = this.value;
+            errorMsg.style.display = 'none';
+            if (!filename) {
+                img.src = '';
+                img.style.display = 'none';
+                placeholder.style.display = 'block';
+                return;
+            }
+            placeholder.style.display = 'none';
+            img.style.display = 'block';
+            img.src = 'cartes/' + encodeURIComponent(filename);
+        });
+
+        img.onload = fitImageToScreen;
+        img.onerror = function() {
+            img.style.display = 'none';
+            errorMsg.innerHTML = `<strong>Image introuvable :</strong><br>cartes/${select.value}`;
+            errorMsg.style.display = 'block';
+        };
+
+        resetBtn.addEventListener('click', fitImageToScreen);
+        window.addEventListener('resize', fitImageToScreen);
+
+        viewer.addEventListener('wheel', function(e) {
+            if (!img.src) return;
+            e.preventDefault();
+            const rect = viewer.getBoundingClientRect();
+            const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+            const newScale = Math.min(Math.max(scale * (e.deltaY < 0 ? 1.15 : 0.85), minScale), maxScale);
+            posX = mx - (mx - posX) * (newScale / scale);
+            posY = my - (my - posY) * (newScale / scale);
+            scale = newScale;
+            updateTransform();
+        }, { passive: false });
+
+        viewer.addEventListener('mousedown', function(e) {
+            if (!img.src) return;
+            isDragging = true;
+            startX = e.clientX - posX;
+            startY = e.clientY - posY;
+        });
+
+        window.addEventListener('mousemove', function(e) {
+            if (!isDragging) return;
+            posX = e.clientX - startX;
+            posY = e.clientY - startY;
+            updateTransform();
+        });
+
+        window.addEventListener('mouseup', () => isDragging = false);
+
+        function getDistance(t) { return Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY); }
+        function getMidpoint(t) {
+            const r = viewer.getBoundingClientRect();
+            return { x: ((t[0].clientX + t[1].clientX) / 2) - r.left, y: ((t[0].clientY + t[1].clientY) / 2) - r.top };
+        }
+
+        viewer.addEventListener('touchstart', function(e) {
+            if (!img.src) return;
+            if (e.touches.length === 1) {
+                isDragging = true;
+                startX = e.touches[0].clientX - posX;
+                startY = e.touches[0].clientY - posY;
+            } else if (e.touches.length === 2) {
+                isDragging = false;
+                initialPinchDistance = getDistance(e.touches);
+                initialScale = scale;
+            }
+        }, { passive: false });
+
+        viewer.addEventListener('touchmove', function(e) {
+            if (!img.src) return;
+            e.preventDefault();
+            if (e.touches.length === 1 && isDragging) {
+                posX = e.touches[0].clientX - startX;
+                posY = e.touches[0].clientY - startY;
+                updateTransform();
+            } else if (e.touches.length === 2 && initialPinchDistance) {
+                const mid = getMidpoint(e.touches);
+                const newScale = Math.min(Math.max(initialScale * (getDistance(e.touches) / initialPinchDistance), minScale), maxScale);
+                posX = mid.x - (mid.x - posX) * (newScale / scale);
+                posY = mid.y - (mid.y - posY) * (newScale / scale);
+                scale = newScale;
+                updateTransform();
+            }
+        }, { passive: false });
+
+        viewer.addEventListener('touchend', function(e) {
+            if (e.touches.length < 2) initialPinchDistance = null;
+            if (e.touches.length === 0) isDragging = false;
+        });
+    </script>
+</body>
+</html>
