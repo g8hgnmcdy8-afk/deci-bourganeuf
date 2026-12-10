@@ -3,19 +3,43 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#b71c1c">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="Logo SDIS23.png">
     <title>DECI CS BOURGANEUF</title>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
         body { background-color: #121212; color: #ffffff; display: flex; flex-direction: column; height: 100vh; overflow: hidden; user-select: none; -webkit-user-select: none; }
-        header { background-color: #b71c1c; border-bottom: 3px solid #ffca28; padding: 8px 16px; display: flex; align-items: center; justify-content: space-between; z-index: 10; }
-        .logo-box img { height: 54px; width: auto; display: block; background: white; border-radius: 6px; padding: 2px; }
-        .title-box { text-align: center; flex-grow: 1; padding: 0 10px; }
-        .title-box h1 { font-size: 1.4rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; }
-        .title-box p { font-size: 0.8rem; color: #ffebee; margin-top: 2px; }
+        header { background-color: #b71c1c; border-bottom: 3px solid #ffca28; padding: 8px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; z-index: 10; }
+        .logo-box img { height: 50px; width: auto; display: block; background: white; border-radius: 6px; padding: 2px; }
+        .title-box { text-align: center; flex-grow: 1; padding: 0 6px; }
+        .title-box h1 { font-size: 1.3rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; }
+        .title-box p { font-size: 0.78rem; color: #ffebee; margin-top: 2px; }
+
+        #offline-btn {
+            background-color: rgba(0, 0, 0, 0.35);
+            color: #ffffff;
+            border: 1.5px solid #ffca28;
+            border-radius: 8px;
+            padding: 7px 10px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-align: center;
+            line-height: 1.2;
+            min-width: 96px;
+        }
+        #offline-btn.ready {
+            background-color: #1b5e20;
+            border-color: #81c784;
+            color: #e8f5e9;
+        }
 
         .controls {
             background-color: #1e1e1e;
-            padding: 10px 16px;
+            padding: 10px 14px;
             display: flex;
             flex-wrap: wrap;
             gap: 8px;
@@ -25,7 +49,7 @@
         }
         .search-wrapper {
             position: relative;
-            flex: 1 1 200px;
+            flex: 1 1 190px;
             display: flex;
             align-items: center;
         }
@@ -41,9 +65,7 @@
             user-select: text;
             -webkit-user-select: text;
         }
-        #search-input:focus {
-            border-color: #ffca28;
-        }
+        #search-input:focus { border-color: #ffca28; }
         #clear-search {
             position: absolute;
             right: 8px;
@@ -56,11 +78,9 @@
             padding: 4px 6px;
             display: none;
         }
-        #clear-search:hover {
-            color: #ffffff;
-        }
+        #clear-search:hover { color: #ffffff; }
         select {
-            flex: 2 1 260px;
+            flex: 2 1 250px;
             padding: 11px 14px;
             font-size: 1.05rem;
             font-weight: bold;
@@ -70,11 +90,9 @@
             border-radius: 8px;
             outline: none;
         }
-        select:focus {
-            border-color: #ffca28;
-        }
+        select:focus { border-color: #ffca28; }
         button.reset-btn {
-            padding: 11px 16px;
+            padding: 11px 15px;
             font-size: 1rem;
             font-weight: bold;
             background-color: #37474f;
@@ -83,14 +101,12 @@
             border-radius: 8px;
             cursor: pointer;
         }
-        button.reset-btn:active {
-            background-color: #455a64;
-        }
+        button.reset-btn:active { background-color: #455a64; }
 
         #viewer { flex-grow: 1; position: relative; overflow: hidden; background-color: #0d0d0d; touch-action: none; display: flex; align-items: center; justify-content: center; }
         #map-container { transform-origin: 0 0; position: absolute; top: 0; left: 0; will-change: transform; }
         #map-image { display: none; max-width: none; pointer-events: none; }
-        #placeholder { color: #888; text-align: center; padding: 20px; font-size: 1.2rem; }
+        #placeholder { color: #888; text-align: center; padding: 20px; font-size: 1.15rem; }
         #error-msg { display: none; color: #ff5252; background: rgba(0,0,0,0.85); padding: 20px; border-radius: 8px; border: 1px solid #ff5252; text-align: center; max-width: 80%; z-index: 5; }
     </style>
 </head>
@@ -101,7 +117,7 @@
             <h1>DECI CS BOURGANEUF</h1>
             <p>Défense Extérieure Contre l'Incendie</p>
         </div>
-        <div class="logo-box" style="width: 42px;"></div>
+        <button type="button" id="offline-btn" title="Télécharger les 21 cartes pour un accès sans réseau">Hors ligne…</button>
     </header>
 
     <div class="controls">
@@ -154,9 +170,74 @@
         const placeholder = document.getElementById('placeholder');
         const errorMsg = document.getElementById('error-msg');
         const resetBtn = document.getElementById('reset-btn');
+        const offlineBtn = document.getElementById('offline-btn');
 
         const allOptions = Array.from(select.options).slice(1);
 
+        // --- Gestion du mode hors ligne (Service Worker + Cache) ---
+        async function checkOfflineStatus() {
+            if (!('caches' in window)) {
+                offlineBtn.textContent = 'Non supporté';
+                return;
+            }
+            const cacheNames = await caches.keys();
+            const activeCache = cacheNames.find(name => name.startsWith('deci-bourganeuf'));
+            if (!activeCache) {
+                offlineBtn.textContent = 'Sauver hors ligne';
+                offlineBtn.classList.remove('ready');
+                return;
+            }
+            const cache = await caches.open(activeCache);
+            let cachedCount = 0;
+            for (const opt of allOptions) {
+                const match = await cache.match('cartes/' + opt.value);
+                if (match) cachedCount++;
+            }
+            if (cachedCount >= allOptions.length) {
+                offlineBtn.textContent = `Hors ligne OK\n(${cachedCount}/${allOptions.length})`;
+                offlineBtn.classList.add('ready');
+            } else {
+                offlineBtn.textContent = `Cache : ${cachedCount}/${allOptions.length}\nTélécharger`;
+                offlineBtn.classList.remove('ready');
+            }
+        }
+
+        async function downloadAllMapsOffline() {
+            if (!('caches' in window)) return;
+            offlineBtn.disabled = true;
+            const cache = await caches.open('deci-bourganeuf-v1');
+            await cache.addAll(['./', './index.html', './manifest.json', './Logo SDIS23.png']);
+
+            let done = 0;
+            for (const opt of allOptions) {
+                const url = 'cartes/' + opt.value;
+                try {
+                    const existing = await cache.match(url);
+                    if (!existing) {
+                        await cache.add(url);
+                    }
+                    done++;
+                    offlineBtn.textContent = `Sauvegarde…\n${done}/${allOptions.length}`;
+                } catch (e) {
+                    console.warn('Erreur cache :', url, e);
+                }
+            }
+            offlineBtn.disabled = false;
+            checkOfflineStatus();
+        }
+
+        offlineBtn.addEventListener('click', downloadAllMapsOffline);
+
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js')
+                    .then(() => setTimeout(checkOfflineStatus, 1500))
+                    .catch(err => console.warn('SW erreur :', err));
+            });
+        }
+        setInterval(checkOfflineStatus, 8000);
+
+        // --- Barre de recherche rapide ---
         function normalizeText(str) {
             return str
                 .toLowerCase()
@@ -173,7 +254,6 @@
             const currentValue = select.value;
 
             clearSearchBtn.style.display = rawQuery.length > 0 ? 'block' : 'none';
-
             select.length = 1;
 
             const matches = allOptions.filter(opt => {
@@ -202,7 +282,6 @@
         }
 
         searchInput.addEventListener('input', filterCommunes);
-
         searchInput.addEventListener('keydown', function(e) {
             if (e.key === 'Enter' && select.options.length > 1 && select.options[1].value) {
                 select.value = select.options[1].value;
@@ -210,13 +289,13 @@
                 searchInput.blur();
             }
         });
-
         clearSearchBtn.addEventListener('click', function() {
             searchInput.value = '';
             filterCommunes();
             searchInput.focus();
         });
 
+        // --- Affichage et zoom de la carte ---
         let scale = 1, minScale = 0.1, maxScale = 8, posX = 0, posY = 0;
         let isDragging = false, startX = 0, startY = 0, initialPinchDistance = null, initialScale = 1;
 
@@ -252,7 +331,7 @@
         img.onload = fitImageToScreen;
         img.onerror = function() {
             img.style.display = 'none';
-            errorMsg.innerHTML = `<strong>Image introuvable :</strong><br>cartes/${select.value}`;
+            errorMsg.innerHTML = `<strong>Image introuvable :</strong><br>cartes/${select.value}<br><small>(Vérifiez la connexion si la carte n'est pas encore en cache)</small>`;
             errorMsg.style.display = 'block';
         };
 
